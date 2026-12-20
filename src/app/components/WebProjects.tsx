@@ -3,54 +3,10 @@ import { Badge } from "@/app/components/ui/badge";
 import { Button } from "@/app/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription, DialogClose } from "@/app/components/ui/dialog";
 import { Globe, FolderOpen, ExternalLink, Code, Calendar, X } from "lucide-react";
+import { WEB_PROJECTS } from "@/data/portfolioData";
 
 export function WebProjects() {
-  const webProjects = [
-    {
-      name: "Website TK Balqis Cendekia 🎓",
-      description: "Website berbasis React dengan desain ceria dan responsif, memudahkan orang tua mencari info dan mendaftarkan anak secara online. Fitur utama: form terintegrasi WhatsApp, tabel perbandingan program TK A & TK B, galeri prestasi interaktif (25+ pencapaian 2022–2025), serta floating WhatsApp button.",
-      tech: ["React", "Tailwind CSS", "Framer Motion", "Lucide Icons", "React Router"],
-      year: "2025",
-      image: "https://i.imgur.com/QZtTB7P.png",
-      highlights: [
-        "Modern & Interactive: React + Tailwind CSS dengan desain ceria",
-        "WhatsApp Integration: Form pendaftaran langsung ke WhatsApp",
-        "Program Comparison: Tabel perbandingan TK A & TK B yang informatif",
-        "Interactive Gallery: 25+ prestasi (2022–2025) dengan animasi Framer Motion",
-        "Floating WhatsApp Button: Akses cepat untuk konsultasi",
-        "Fully Responsive: Optimized untuk mobile & desktop"
-      ],
-      businessAnalysis: {
-        title: "Business Analysis & Process Improvement",
-        highlights: [
-          "Identifikasi kebutuhan orang tua: akses info cepat, pendaftaran mudah, transparansi program",
-          "Solusi strategis: WhatsApp integration untuk pendaftaran instan",
-          "Interactive gallery dengan 25+ prestasi (2022-2025) untuk brand trust",
-          "Otomatisasi komunikasi & pendaftaran mengurangi bottleneck administrasi"
-        ],
-        impact: "Prototipe digital transformasi bisnis pendidikan yang mengubah cara TK Balqis berinteraksi dengan orang tua. Mengurangi beban administrasi manual, meningkatkan engagement melalui website responsif & interaktif, serta memperkuat brand trust dengan visualisasi prestasi yang menarik.",
-        documentation: "Website dirancang dengan pendekatan Business Analysis untuk menangkap pain points (administrasi rumit & kurang transparansi) dan merancang solusi value-driven berbasis teknologi. Implementasi comparison table TK A/B untuk transparansi program, WhatsApp integration untuk komunikasi instan, dan interactive gallery dengan Framer Motion untuk engagement. Platform ini bukan sekadar media informasi, tapi ecosystem digital yang mendukung efisiensi proses dan kepercayaan orang tua.",
-        skills: [
-          "Business Requirements Analysis",
-          "Process Improvement & Automation",
-          "User Experience Design",
-          "Stakeholder Communication",
-          "AI-Assisted Prototyping",
-          "Value-Driven Solution Design"
-        ],
-        insights: [
-          "User-Centric Growth: Website responsif & interaktif meningkatkan engagement orang tua",
-          "Value-Driven Outcomes: Visualisasi prestasi memperkuat brand trust & transparansi",
-          "Operational Efficiency: Otomatisasi pendaftaran mengurangi bottleneck administrasi",
-          "Scalable Future: Potensi ekspansi ke reminder akademik, laporan anak, payment online"
-        ]
-      },
-      color: "bg-green-600",
-      links: {
-        live: "https://tkbalqiscendekia.sch.id/",
-      }
-    },
-  ];
+  const webProjects = WEB_PROJECTS;
 
   return (
     <section id="web-projects" className="py-6 md:py-10 px-4 md:px-6 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">

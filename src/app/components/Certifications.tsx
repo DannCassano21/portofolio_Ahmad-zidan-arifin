@@ -6,82 +6,12 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/app/components/ui/ta
 import { Award, Calendar, Building2, FolderOpen, FileCheck, X, ChevronDown, ChevronUp, Expand } from "lucide-react";
 import { MobileCarousel } from "./MobileCarousel";
 import { useState } from "react";
+import { CERTIFICATIONS } from "@/data/portfolioData";
 
 export function Certifications() {
   const [showAllCerts, setShowAllCerts] = useState(false);
 
-  const certifications = [
-    {
-      name: "Fundamental SQL Using FUNCTION and GROUP BY",
-      provider: "DQLab",
-      year: "2026",
-      grade: "Sertifikat kelulusan Fundamental SQL",
-      category: "Data Skills",
-      color: "bg-teal-600",
-      image: "https://i.imgur.com/LY0iO8C.png",
-      documentation: "Telah menyelesaikan modul Fundamental SQL Using FUNCTION and GROUP BY. Sertifikat ini mencakup pemahaman dasar SQL dengan fokus pada penggunaan fungsi agregasi dan perintah GROUP BY untuk analisis data.",
-      modules: [
-        "Fungsi Agregasi: SUM, COUNT, AVG, MIN, MAX",
-        "GROUP BY: Pengelompokan data untuk analisis",
-        "Kombinasi Fungsi & GROUP BY: Interpretasi hasil query",
-        "Praktik Query Dasar: SELECT, WHERE, ORDER BY"
-      ],
-      skills: ["SQL SELECT & WHERE", "Fungsi Agregasi (SUM, COUNT, AVG, MIN, MAX)", "GROUP BY", "ORDER BY", "Data Query & Interpretation"]
-    },
-    {
-      name: "Master Data Analysis with Microsoft Excel & Power BI",
-      provider: "Udemy",
-      year: "2025",
-      grade: "Certificate of Completion",
-      category: "Data Analysis & Business Intelligence",
-      color: "bg-blue-600",
-      image: "https://i.imgur.com/9Ml2MKa.png",
-      documentation: "Telah menyelesaikan kursus Master Data Analysis with Microsoft Excel & Power BI. Sertifikat ini mencakup keterampilan lanjutan dalam pengolahan data menggunakan Excel dan visualisasi data dengan Power BI.",
-      duration: "32.5 hours",
-      modules: [
-        "Advanced Excel Functions: Lookup, PivotTable, Conditional Formatting",
-        "Power BI: Data Modeling, DAX Functions, Interactive Dashboards",
-        "Data Analysis: Cleaning, Transformation, Visualization, Interpretation"
-      ],
-      skills: ["Microsoft Excel", "Advanced Functions", "PivotTable", "Data Cleaning", "Power BI", "Data Modeling", "DAX", "Dashboard Design", "Data Visualization", "Reporting"]
-    },
-    {
-      name: "Intermediate Excel",
-      provider: "PT Learnbyte Edukarya Nusantara",
-      year: "2025",
-      grade: "Grade A",
-      category: "Data Skills",
-      color: "bg-amber-600",
-      image: "https://i.imgur.com/95x2O5i.png",
-      documentation: "Telah menyelesaikan proyek akhir Intermediate Excel dengan predikat Grade A. Sertifikat ini mencakup pelatihan lanjutan Excel dengan fokus pada fungsi lookup, PivotTable, dan analisis data.",
-      modules: [
-        "Fungsi Lookup Lanjutan: VLOOKUP, HLOOKUP, INDEX MATCH, dan kombinasi logika TRUE/FALSE",
-        "PivotTable & Data Visualization: Slicer, Calculated Field, Timeline, Conditional Formatting",
-        "Analisis Data: Show Value As, Lookup kiri-kanan, interpretasi hasil"
-      ],
-      skills: ["VLOOKUP", "HLOOKUP", "INDEX MATCH", "PivotTable", "Slicer", "Calculated Field", "Conditional Formatting", "Data Analysis"]
-    },
-    {
-      name: "Data Visualization with Microsoft Excel",
-      provider: "MySkill",
-      year: "2025",
-      category: "Data Visualization",
-      color: "bg-orange-600",
-      image: "https://i.imgur.com/GJ8MTDJ.png",
-      documentation: "Pelatihan komprehensif tentang teknik visualisasi data menggunakan Excel, termasuk pembuatan dashboard interaktif, chart optimization, dan storytelling dengan data.",
-      skills: ["Dashboard Creation", "Chart Design", "Data Storytelling", "Interactive Viz"]
-    },
-    {
-      name: "English Conversation Program",
-      provider: "LPIA",
-      year: "2024",
-      category: "Language",
-      color: "bg-red-600",
-      image: "https://i.imgur.com/2TO6BWr.png",
-      documentation: "Program pelatihan bahasa Inggris untuk meningkatkan kemampuan komunikasi verbal dan tertulis dalam konteks profesional dan bisnis.",
-      skills: ["Business Communication", "Presentation Skills", "Professional Writing"]
-    }
-  ];
+  const certifications = CERTIFICATIONS;
 
   return (
     <section id="certifications" className="py-6 md:py-10 px-4 md:px-6 bg-gradient-to-br from-amber-50 via-orange-50 to-red-50">
@@ -121,7 +51,7 @@ export function Certifications() {
             <div className="hidden md:block">
               <div className="grid md:grid-cols-3 gap-6">
                 {(showAllCerts ? certifications : certifications.slice(0, 3)).map((cert, index) => (
-                  <CertCard key={index} cert={cert} />
+                  <CertCard key={`${cert.name}-${index}`} cert={cert} />
                 ))}
               </div>
               
@@ -129,6 +59,7 @@ export function Certifications() {
               {certifications.length > 3 && (
                 <div className="flex justify-center mt-6">
                   <Button 
+                    type="button"
                     onClick={() => setShowAllCerts(!showAllCerts)}
                     className="bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all"
                   >
@@ -254,16 +185,19 @@ function CertCard({ cert }: { cert: any }) {
 
               <div className="p-4">
                 <div className="flex flex-col items-center text-center">
-                  <h3 className="font-bold text-slate-900 text-sm mb-2 leading-snug">
+                  <h3 className="font-bold text-slate-900 text-base mb-2 leading-snug">
                     {cert.name}
                   </h3>
-
-                  <div className="flex items-center justify-center gap-1.5 mb-3 text-xs text-slate-600">
-                    <Building2 className="w-3 h-3 flex-shrink-0" />
-                    <span>{cert.provider}</span>
-                    <span className="text-slate-400">·</span>
-                    <Calendar className="w-3 h-3 flex-shrink-0" />
-                    <span>{cert.year}</span>
+                  
+                  <div className="space-y-1.5 mb-3 text-xs">
+                    <div className="flex items-center justify-center gap-2 text-slate-600">
+                      <Building2 className="w-3.5 h-3.5" />
+                      <span>{cert.provider}</span>
+                    </div>
+                    <div className="flex items-center justify-center gap-2 text-slate-600">
+                      <Calendar className="w-3.5 h-3.5" />
+                      <span>{cert.year}</span>
+                    </div>
                   </div>
 
                   {/* View Details Button - Visual Only */}
@@ -328,6 +262,12 @@ function CertCard({ cert }: { cert: any }) {
                 <span className="font-medium">Category:</span>
                 <Badge className="bg-amber-100 text-amber-800 text-xs">{cert.category}</Badge>
               </div>
+              {cert.duration && (
+                <div className="flex justify-between">
+                  <span className="font-medium">Duration:</span>
+                  <span>{cert.duration}</span>
+                </div>
+              )}
             </div>
           </div>
           <div>
@@ -336,7 +276,7 @@ function CertCard({ cert }: { cert: any }) {
           </div>
 
           {/* Modules/Curriculum - if available */}
-          {cert.modules && (
+          {Array.isArray(cert.modules) && cert.modules.length > 0 && (
             <div>
               <h4 className="font-semibold text-slate-900 mb-2 text-sm">Curriculum Highlights</h4>
               <ul className="space-y-2">
@@ -362,7 +302,7 @@ function CertCard({ cert }: { cert: any }) {
           <div>
             <h4 className="font-semibold text-slate-900 mb-2 text-sm">Skills Acquired</h4>
             <div className="flex flex-wrap gap-2">
-              {cert.skills.map((skill: string, idx: number) => (
+              {(Array.isArray(cert.skills) ? cert.skills : []).map((skill: string, idx: number) => (
                 <Badge key={idx} variant="outline" className="text-xs border-amber-300 text-amber-700">
                   <FileCheck className="w-3 h-3 mr-1" />
                   {skill}

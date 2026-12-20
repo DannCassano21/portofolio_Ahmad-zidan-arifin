@@ -1,8 +1,15 @@
-import { TrendingUp, Target, BookOpen, Mail, MapPin, Calendar, Database, Wrench, FolderKanban } from "lucide-react";
+import { TrendingUp, Target, Mail, MapPin, Calendar, Database, Wrench, FolderKanban } from "lucide-react";
 import { Card, CardContent } from "@/app/components/ui/card";
 import { Button } from "@/app/components/ui/button";
 import { Badge } from "@/app/components/ui/badge";
 import { MobileCarousel } from "./MobileCarousel";
+import { ADDITIONAL_COMPETENCIES, SITE_IDENTITY, SKILL_CATEGORIES } from "@/data/portfolioData";
+
+const SKILL_ICONS = {
+  database: Database,
+  "trending-up": TrendingUp,
+  wrench: Wrench,
+} as const;
 
 export function About() {
   const highlights = [
@@ -19,56 +26,17 @@ export function About() {
   ];
 
   const personalInfo = [
-    { icon: Mail, label: "Email", value: "ahmaadzidann@gmail.com" },
-    { icon: Calendar, label: "Age", value: "20 Years Old" },
-    { icon: MapPin, label: "Location", value: "Bekasi, Indonesia" },
+    { icon: Mail, label: "Email", value: SITE_IDENTITY.email },
+    { icon: Calendar, label: "Age", value: SITE_IDENTITY.age },
+    { icon: MapPin, label: "Location", value: SITE_IDENTITY.location },
   ];
 
-  const skillCategories = [
-    {
-      icon: Database,
-      title: "Data Skills",
-      color: "bg-amber-100 text-amber-700 border-amber-200",
-      skills: [
-        "Microsoft Excel (Advanced: Pivot Table, Index Match, Calculated Fields)",
-        "Large-Scale Data Processing & Cleaning",
-        "Exploratory Data Analysis (EDA)",
-        "Data Visualization & Storytelling",
-        "Executive Data Reporting & Dashboarding"
-      ]
-    },
-    {
-      icon: TrendingUp,
-      title: "Business Skills",
-      color: "bg-orange-100 text-orange-700 border-orange-200",
-      skills: [
-        "Business Process Redesign (BPMN 2.0)",
-        "Requirements Gathering & Analysis",
-        "System Architecture Documentation (UML)",
-        "Cross-Functional Stakeholder Management"
-      ]
-    },
-    {
-      icon: Wrench,
-      title: "Tools & Technology",
-      color: "bg-red-100 text-red-700 border-red-200",
-      skills: [
-        "Python (Pandas, NumPy, Scikit-Learn)",
-        "SQL (MySQL)",
-        "Power BI, Tableau & Google Data Studio",
-        "Streamlit",
-        "Visual Paradigm & Figma"
-      ]
-    }
-  ];
+  const skillCategories = SKILL_CATEGORIES.map((cat) => ({
+    ...cat,
+    icon: SKILL_ICONS[cat.iconKey],
+  }));
 
-  const additionalCompetencies = [
-    "Time & Priority Management",
-    "Data & Insights Communication",
-    "Stakeholder Interviewing & Requirement Elicitation",
-    "Detail-Oriented & Accuracy",
-    "Adaptability & Continuous Learning"
-  ];
+  const additionalCompetencies = ADDITIONAL_COMPETENCIES;
 
   return (
     <section id="about" className="py-8 md:py-12 px-4 md:px-6 bg-white">
@@ -121,14 +89,14 @@ export function About() {
                   <div className="space-y-2">
                     <Button
                       className="w-full bg-amber-600 hover:bg-amber-700 text-white text-xs md:text-sm py-2"
-                      onClick={() => window.open('https://drive.google.com/file/d/14uSeP4_684XJsn8qTlta9p4oTgQXNpUV/preview', '_blank')}
+                      onClick={() => window.open(SITE_IDENTITY.cvUrl, '_blank', 'noopener,noreferrer')}
                     >
                       View CV
                     </Button>
                     <Button
                       variant="outline"
                       className="w-full border-2 border-amber-600 text-amber-700 hover:bg-amber-50 text-xs md:text-sm py-2"
-                      onClick={() => window.open('https://www.canva.com/design/DAHRnQgVb2g/jjYxzFChoytgJKw3NMEEdg/view?utlId=h67b3067663#2', '_blank')}
+                      onClick={() => window.open(SITE_IDENTITY.portfolioDriveUrl, '_blank', 'noopener,noreferrer')}
                     >
                       <FolderKanban className="w-3.5 md:w-4 h-3.5 md:h-4 mr-1.5 md:mr-2" />
                       View Portfolio
@@ -143,13 +111,16 @@ export function About() {
           <div className="md:col-span-3 space-y-4 md:space-y-6">
             <Card className="border-2 border-amber-200 bg-amber-50/50">
               <CardContent className="p-4 md:p-6">
-                <h3 className="text-base md:text-lg font-bold text-slate-900 mb-2 md:mb-3">Hello! 👋</h3>
-                <div className="space-y-1.5 md:space-y-2 text-xs md:text-sm text-slate-600 leading-relaxed">
+                <h3 className="text-lg md:text-2xl font-bold text-slate-900 mb-2 md:mb-4">Hello! 👋</h3>
+                <div className="space-y-2 md:space-y-4 text-xs md:text-base text-slate-700 leading-relaxed">
                   <p>
-                    Punya ketertarikan besar di dunia <span className="font-semibold text-amber-800">Business Analysis dan Data Analytics</span>, dengan gaya kerja yang analitis dan detail-oriented.
+                    Mahasiswa S1 Sistem Informasi di Telkom University yang <span className="font-semibold text-amber-800">detail-oriented dan analitis</span> dengan ketertarikan kuat pada bidang data analytics, business process redesign, dan database management.
+                  </p>
+                  <p>
+                    Memiliki <span className="font-semibold text-amber-800">pengalaman nyata dalam pengolahan dan visualisasi data berskala besar</span> selama magang di Badan Kepegawaian Negara (BKN Pusat). Menguasai pemodelan alur kerja bisnis yang kompleks, perancangan database relasional, dan pengembangan aplikasi web responsif.
                   </p>
                   <p className="hidden md:block">
-                    Memiliki pengalaman magang di BKN Pusat (Direktorat Pengolahan Data dan Pelayanan Informasi), mengolah dataset dan membangun <span className="font-semibold text-amber-800">dashboard visualisasi interaktif</span> untuk mendukung pengambilan keputusan berbasis data. Menguasai Business Process Redesign dengan notasi BPMN 2.0 untuk memetakan proses As-Is ke To-Be dan merancang solusi digital yang lebih efisien. Didukung kemampuan komunikasi lintas stakeholder, siap berkontribusi sebagai Business Analyst maupun Data Analyst dengan pendekatan yang strategis dan data-driven.
+                    Siap berkontribusi aktif dan menerapkan <span className="font-semibold text-amber-800">pemecahan masalah strategis</span> untuk peran profesional sebagai data analyst maupun business analyst.
                   </p>
                 </div>
               </CardContent>
@@ -268,7 +239,7 @@ export function About() {
           </Card>
           <Card className="border-2 border-amber-200 hover:border-amber-400 transition-all">
             <CardContent className="p-2 md:p-4 text-center">
-              <div className="text-xl md:text-3xl font-bold text-purple-600 mb-0.5 md:mb-1">2</div>
+              <div className="text-xl md:text-3xl font-bold text-purple-600 mb-0.5 md:mb-1">1</div>
               <div className="text-[9px] md:text-xs text-slate-600">Organization</div>
             </CardContent>
           </Card>

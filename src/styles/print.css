@@ -1,0 +1,166 @@
+/* Print & PDF Profile Stylesheet (CSP-safe, no runtime style injection) */
+
+.profile-print-only {
+  display: none;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 10mm 12mm;
+}
+
+@media print {
+  html,
+  body {
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #root,
+  .no-print,
+  dialog.profile-pdf-dialog {
+    display: none !important;
+  }
+
+  .profile-print-only {
+    display: block !important;
+    width: 100%;
+    color: #0f172a;
+    font-size: 9.5pt;
+    line-height: 1.35;
+  }
+
+  .profile-print-sheet {
+    max-width: 100%;
+  }
+
+  .profile-print-header {
+    border-bottom: 1.5px solid #0f172a;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+  }
+
+  .profile-print-name {
+    font-size: 16pt;
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0 0 2px 0;
+    color: #0f172a;
+  }
+
+  .profile-print-headline {
+    font-size: 10.5pt;
+    font-weight: 600;
+    color: #334155;
+    margin: 0 0 4px 0;
+  }
+
+  .profile-print-meta {
+    font-size: 8.5pt;
+    color: #334155;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+
+  .profile-print-meta a {
+    color: #0f172a;
+    text-decoration: underline;
+  }
+
+  .profile-print-section {
+    margin-bottom: 7px;
+  }
+
+  .profile-print-section-title {
+    font-size: 9.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #0f172a;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 2px;
+    margin: 0 0 4px 0;
+    break-after: avoid;
+  }
+
+  .profile-print-item {
+    margin-bottom: 5px;
+    break-inside: avoid;
+  }
+
+  .profile-print-item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .profile-print-item-title {
+    font-weight: 700;
+    font-size: 9.5pt;
+    color: #0f172a;
+  }
+
+  .profile-print-item-period {
+    font-size: 8.5pt;
+    color: #475569;
+    white-space: nowrap;
+  }
+
+  .profile-print-item-sub {
+    font-size: 8.75pt;
+    color: #334155;
+    margin-bottom: 2px;
+  }
+
+  .profile-print-list {
+    margin: 2px 0 0 14px;
+    padding: 0;
+    list-style-type: disc;
+  }
+
+  .profile-print-list li {
+    margin-bottom: 1.5px;
+    font-size: 8.75pt;
+    color: #1e293b;
+  }
+
+  .profile-print-summary {
+    margin: 0;
+    font-size: 9pt;
+    color: #1e293b;
+  }
+
+  .profile-print-skills-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .profile-print-skill-row {
+    font-size: 8.75pt;
+    color: #1e293b;
+  }
+
+  .profile-print-cert-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .profile-print-cert-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 8.75pt;
+    margin-bottom: 2px;
+    break-inside: avoid;
+  }
+}

@@ -1,2 +1,8 @@
 node_modules/
 dist/
+.env
+.env.*
+*.bak
+*.zip
+*.log
+.DS_Store

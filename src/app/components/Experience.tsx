@@ -6,102 +6,12 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/app/components/ui/ta
 import { Briefcase, Calendar, FolderOpen, X, ChevronDown, ChevronUp, Expand, ExternalLink, Instagram, Globe } from "lucide-react";
 import { MobileCarousel } from "./MobileCarousel";
 import { useState } from "react";
+import { EXPERIENCES } from "@/data/portfolioData";
 
 export function Experience() {
   const [showAllExperience, setShowAllExperience] = useState(false);
 
-  const experiences = [
-    {
-      role: "Business Analyst & Research",
-      organization: "Proyek Sosial CAKRA",
-      department: "Research & Data Analysis",
-      program: "CAKRA: AI Literacy & Character Building",
-      type: "social",
-      period: "2026",
-      duration: "8 minggu",
-      location: "SMPK Kalam Kudus, Bandung",
-      image: "https://i.imgur.com/PUoU2lj.jpeg",
-      secondImage: "https://i.imgur.com/yKhl4UJ.jpeg",
-      subtitle: "Program literasi AI berbasis nilai Pancasila untuk 50 siswa SMA, sebagai respons atas temuan bahwa 95% pelajar Asia Tenggara berisiko menyalahgunakan AI (Survei Turnitin, 2025).",
-      description: [
-        "Memimpin riset kebutuhan dan strategi berbasis data untuk program literasi AI bagi 50 siswa SMA, merespons temuan bahwa 95% pelajar Asia Tenggara berisiko menyalahgunakan AI (Survei Turnitin, 2025).",
-        "Merancang instrumen evaluasi pre/post-test dan survei kepuasan yang terintegrasi ke alur workshop, mencapai partisipasi 100%.",
-        "Hasil menunjukkan 80%+ peserta mampu menerapkan prinsip citing dan cross-check pada output AI, mendukung pencapaian SDG 4 (Quality Education)."
-      ],
-      impact: "Meningkatkan literasi digital dan etika AI berbasis Pancasila pada 50 peserta, dengan 80%+ siswa mampu menerapkan prinsip citing dan cross-check pada output AI. Data pre/post-test dan survei kepuasan (partisipasi 100%) menjadi dasar keberlanjutan program melalui komunitas CAKRA Care.",
-      skills: ["Data & Research Analysis", "Survey Design", "Stakeholder Engagement", "Event Coordination", "Team Collaboration"],
-      color: "bg-teal-600"
-    },
-    {
-      role: "BKN Intern",
-      organization: "BKN Pusat",
-      department: "Direktorat PDPI",
-      type: "internship",
-      period: "Aug 2025 - Sep 2025",
-      duration: "1 month",
-      location: "Jakarta, Indonesia",
-      image: "https://i.imgur.com/7qoUkjZ.png",
-      description: [
-        "Mengolah, membersihkan, dan menganalisis dataset data kependudukan serta Aparatur Sipil Negara (ASN) periode 2021–2024 yang mencakup 548 instansi pemerintah secara nasional",
-        "Merancang dan mengembangkan dashboard visualisasi interaktif menggunakan Power BI dan Tableau guna menyajikan tren data kependudukan secara informatif dan mudah dipahami",
-        "Berkolaborasi dengan tim untuk memastikan akurasi dan konsistensi data"
-      ],
-      achievements: [
-        "Berhasil memproses 548 dataset instansi dengan tingkat akurasi 99%",
-        "Membuat dashboard interaktif untuk monitoring data ASN",
-      ],
-      skills: ["Excel", "Data Processing", "Dashboard", "Data Visualization", "Government Data"],
-      color: "bg-blue-600"
-    },
-    {
-      role: "Fundraising PIC",
-      organization: "UKM Search",
-      department: "Fundraising",
-      program: "Java Business Contest 2025",
-      type: "organization",
-      period: "Apr 2025 - Dec 2025",
-      duration: "9 months",
-      location: "Bandung, Indonesia",
-      image: "https://i.imgur.com/7qgTAlR.png",
-      description: [
-        "Mengelola database perusahaan sponsor secara terstruktur dan terintegrasi",
-        "Membuat dashboard monitoring fundraising untuk tracking progress real-time",
-        "Berhasil memperoleh fresh money senilai Rp2.250.000 dari sponsor",
-        "Melakukan koordinasi dengan tim internal dan komunikasi dengan perusahaan sponsor"
-      ],
-      achievements: [
-        "Berhasil memperoleh fresh money senilai Rp2.250.000 dari sponsor",
-        "Mengelola database 100+ perusahaan dengan zero data loss",
-        "Meningkatkan response rate sponsor melalui systematic follow-up"
-      ],
-      skills: ["Database Management", "Excel", "Business Development", "Communication", "Project Management"],
-      color: "bg-green-600"
-    },
-    {
-      role: "Anggota",
-      organization: "UKM Search Tel-U",
-      department: "Study Club Essay",
-      program: "Study Club Essay",
-      type: "organization",
-      period: "2024 - 2025",
-      duration: "1 year",
-      location: "Bandung, Indonesia",
-      image: "https://i.imgur.com/NN6UTlP.png",
-      description: [
-        "Aktif mengikuti kegiatan pengembangan kompetensi menulis dan diskusi akademik",
-        "Berkontribusi sebagai anggota tim fundraising dalam mendukung pendanaan lomba Java Business Contest (JBC) 2025",
-        "Berpartisipasi dalam program pelatihan essay writing dan critical thinking",
-        "Mendukung kegiatan organisasi melalui kontribusi aktif dalam event dan fundraising"
-      ],
-      achievements: [
-        "Terlibat aktif dalam tim fundraising JBC 2025",
-        "Mengembangkan kemampuan writing dan academic discussion",
-        "Berkontribusi dalam mendukung event skala universitas"
-      ],
-      skills: ["Academic Writing", "Teamwork", "Fundraising", "Critical Thinking", "Communication"],
-      color: "bg-purple-600"
-    }
-  ];
+  const experiences = EXPERIENCES;
 
   return (
     <section id="experience" className="py-6 md:py-10 px-4 md:px-6 bg-gradient-to-br from-amber-50 via-orange-50 to-red-50">
@@ -134,19 +44,20 @@ export function Experience() {
               </MobileCarousel>
             </div>
             
-            {/* Desktop Grid */}
-            <div className="hidden md:block">
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {(showAllExperience ? experiences : experiences.slice(0, 3)).map((exp, index) => (
-                  <ExperienceCard key={index} experience={exp} />
-                ))}
-              </div>
-              
-              {/* Toggle Button */}
-              {experiences.length > 3 && (
-                <div className="flex justify-center mt-6">
-                  <Button 
-                    onClick={() => setShowAllExperience(!showAllExperience)}
+              {/* Desktop Grid */}
+              <div className="hidden md:block">
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {(showAllExperience ? experiences : experiences.slice(0, 3)).map((exp, index) => (
+                    <ExperienceCard key={`${exp.organization}-${exp.role}-${index}`} experience={exp} />
+                  ))}
+                </div>
+                
+                {/* Toggle Button */}
+                {experiences.length > 3 && (
+                  <div className="flex justify-center mt-6">
+                    <Button 
+                      type="button"
+                      onClick={() => setShowAllExperience(!showAllExperience)}
                     className="bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 text-white px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all"
                   >
                     {showAllExperience ? (
@@ -209,19 +120,23 @@ export function Experience() {
 
 function ExperienceCard({ experience }: { experience: any }) {
   const [imageDialogOpen, setImageDialogOpen] = useState(false);
+  const accentColor = experience?.color || "bg-amber-600";
+  const descriptionList = Array.isArray(experience?.description) ? experience.description : [];
+  const achievementsList = Array.isArray(experience?.achievements) ? experience.achievements : [];
+  const skillsList = Array.isArray(experience?.skills) ? experience.skills : [];
 
   return (
     <Dialog>
       <DialogTrigger asChild>
         <div>
           <Card className="border-2 border-amber-200 hover:border-amber-400 transition-all hover:shadow-xl relative overflow-hidden bg-white cursor-pointer">
-            <div className={`absolute top-0 left-0 right-0 h-1.5 ${experience.color}`}></div>
+            <div className={`absolute top-0 left-0 right-0 h-1.5 ${accentColor}`}></div>
             
             <CardContent className="p-4">
               <div className="flex flex-col">
                 {/* Icon & Title */}
                 <div className="flex items-start gap-3 mb-2">
-                  <div className={`w-10 h-10 rounded-full ${experience.color} flex items-center justify-center flex-shrink-0`}>
+                  <div className={`w-10 h-10 rounded-full ${accentColor} flex items-center justify-center flex-shrink-0`}>
                     <Briefcase className="w-5 h-5 text-white" />
                   </div>
                   <div className="flex-1 min-w-0">
@@ -270,29 +185,25 @@ function ExperienceCard({ experience }: { experience: any }) {
         </DialogHeader>
         
         <div className="space-y-4 py-4">
-          {/* Images */}
-          <div className={`grid gap-3 ${experience.secondImage ? "grid-cols-2" : "grid-cols-1"}`}>
-            {[experience.image, experience.secondImage].filter(Boolean).map((src: string, i: number) => (
-              <div key={i} className="relative group">
-                <div
-                  onClick={() => setImageDialogOpen(true)}
-                  className="relative h-44 rounded-lg overflow-hidden cursor-pointer hover:opacity-90 transition-opacity"
-                >
-                  <img
-                    src={src}
-                    alt={experience.organization}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center">
-                    <div className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/90 rounded-full p-2">
-                      <Expand className="w-4 h-4 text-slate-700" />
-                    </div>
-                  </div>
+          {/* Image Placeholder for Scrapbook */}
+          <div className="relative group">
+            <div
+              onClick={() => setImageDialogOpen(true)}
+              className="relative h-48 rounded-lg overflow-hidden cursor-pointer hover:opacity-90 transition-opacity"
+            >
+              <img
+                src={experience.image}
+                alt={experience.organization}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+                <div className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/90 rounded-full p-2">
+                  <Expand className="w-5 h-5 text-slate-700" />
                 </div>
               </div>
-            ))}
+            </div>
+            <p className="text-xs text-slate-500 text-center mt-1">Klik gambar untuk melihat ukuran penuh</p>
           </div>
-          <p className="text-xs text-slate-500 text-center -mt-1">Klik gambar untuk melihat ukuran penuh</p>
 
           {/* Subtitle - only for CAKRA */}
           {experience.subtitle && (
@@ -338,7 +249,7 @@ function ExperienceCard({ experience }: { experience: any }) {
           </div>
 
           {/* Key Highlights - only for CAKRA */}
-          {experience.highlights && (
+          {Array.isArray(experience.highlights) && experience.highlights.length > 0 && (
             <div>
               <h4 className="font-semibold text-slate-900 mb-2">Key Highlights</h4>
               <div className="space-y-2">
@@ -355,7 +266,7 @@ function ExperienceCard({ experience }: { experience: any }) {
           <div>
             <h4 className="font-semibold text-slate-900 mb-2">Responsibilities</h4>
             <ul className="space-y-2">
-              {experience.description.map((item: string, idx: number) => (
+              {descriptionList.map((item: string, idx: number) => (
                 <li key={idx} className="flex items-start gap-2 text-sm text-slate-700">
                   <span className="text-amber-600 mt-0.5">•</span>
                   <span className="flex-1">{item}</span>
@@ -374,22 +285,20 @@ function ExperienceCard({ experience }: { experience: any }) {
             </div>
           )}
 
-          {experience.achievements && experience.achievements.length > 0 && (
-            <div>
-              <h4 className="font-semibold text-slate-900 mb-2">Key Achievements</h4>
-              <div className="space-y-2">
-                {experience.achievements.map((achievement: string, idx: number) => (
-                  <div key={idx} className="flex items-start gap-2 text-sm bg-green-50 border-l-4 border-green-500 p-3 rounded">
-                    <span className="text-green-600 font-bold">✓</span>
-                    <span className="text-slate-700">{achievement}</span>
-                  </div>
-                ))}
-              </div>
+          <div>
+            <h4 className="font-semibold text-slate-900 mb-2">Key Achievements</h4>
+            <div className="space-y-2">
+              {achievementsList.map((achievement: string, idx: number) => (
+                <div key={idx} className="flex items-start gap-2 text-sm bg-green-50 border-l-4 border-green-500 p-3 rounded">
+                  <span className="text-green-600 font-bold">✓</span>
+                  <span className="text-slate-700">{achievement}</span>
+                </div>
+              ))}
             </div>
-          )}
+          </div>
 
           {/* Technical Documentation - only for CAKRA */}
-          {experience.technicalDoc && (
+          {Array.isArray(experience.technicalDoc) && experience.technicalDoc.length > 0 && (
             <div>
               <h4 className="font-semibold text-slate-900 mb-2">Technical Documentation</h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
@@ -404,7 +313,7 @@ function ExperienceCard({ experience }: { experience: any }) {
           )}
 
           {/* Tools & Skills Section - Enhanced for CAKRA */}
-          {experience.tools && (
+          {Array.isArray(experience.tools) && experience.tools.length > 0 && (
             <div>
               <h4 className="font-semibold text-slate-900 mb-2">Tools Used</h4>
               <div className="flex flex-wrap gap-2">
@@ -420,7 +329,7 @@ function ExperienceCard({ experience }: { experience: any }) {
           <div>
             <h4 className="font-semibold text-slate-900 mb-2">{experience.tools ? "Skills Developed" : "Skills Developed"}</h4>
             <div className="flex flex-wrap gap-2">
-              {experience.skills.map((skill: string, skillIndex: number) => (
+              {skillsList.map((skill: string, skillIndex: number) => (
                 <Badge key={skillIndex} className="bg-amber-100 text-amber-800 border-amber-300">
                   {skill}
                 </Badge>
@@ -429,7 +338,7 @@ function ExperienceCard({ experience }: { experience: any }) {
           </div>
 
           {/* Key Insights - only for CAKRA */}
-          {experience.insights && (
+          {Array.isArray(experience.insights) && experience.insights.length > 0 && (
             <div>
               <h4 className="font-semibold text-slate-900 mb-2">Key Insights</h4>
               <div className="space-y-2">
