@@ -1,7 +1,7 @@
-import { Mail, Linkedin, Phone, MapPin, Download } from "lucide-react";
+import { Mail, Linkedin, Phone, MapPin } from "lucide-react";
 import { SITE_IDENTITY } from "@/data/portfolioData";
 
-export function Contact({ onOpenPdfModal }: { onOpenPdfModal?: () => void }) {
+export function Contact() {
   const contactMethods = [
     {
       icon: Mail,
@@ -67,19 +67,6 @@ export function Contact({ onOpenPdfModal }: { onOpenPdfModal?: () => void }) {
             );
           })}
         </div>
-
-        {onOpenPdfModal && (
-          <div className="print:hidden mt-6 text-center">
-            <button
-              type="button"
-              onClick={onOpenPdfModal}
-              className="inline-flex items-center gap-1.5 text-xs md:text-sm text-slate-300 hover:text-amber-400 underline underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded px-2 py-1"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Simpan profil (PDF)</span>
-            </button>
-          </div>
-        )}
       </div>
     </section>
   );

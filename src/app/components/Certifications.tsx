@@ -22,17 +22,20 @@ export function Certifications() {
         </div>
 
         <Tabs defaultValue="all" className="w-full">
-          <TabsList className="grid w-full max-w-2xl mx-auto grid-cols-4 mb-8 bg-white border-2 border-amber-200">
-            <TabsTrigger value="all" className="data-[state=active]:bg-amber-600 data-[state=active]:text-white">
+          <TabsList className="grid w-full max-w-3xl mx-auto grid-cols-5 mb-8 bg-white border-2 border-amber-200">
+            <TabsTrigger value="all" className="data-[state=active]:bg-amber-600 data-[state=active]:text-white text-xs sm:text-sm">
               All
             </TabsTrigger>
-            <TabsTrigger value="data" className="data-[state=active]:bg-amber-600 data-[state=active]:text-white">
+            <TabsTrigger value="business" className="data-[state=active]:bg-amber-600 data-[state=active]:text-white text-xs sm:text-sm">
+              Business
+            </TabsTrigger>
+            <TabsTrigger value="data" className="data-[state=active]:bg-amber-600 data-[state=active]:text-white text-xs sm:text-sm">
               Data Skills
             </TabsTrigger>
-            <TabsTrigger value="viz" className="data-[state=active]:bg-amber-600 data-[state=active]:text-white">
+            <TabsTrigger value="viz" className="data-[state=active]:bg-amber-600 data-[state=active]:text-white text-xs sm:text-sm">
               Visualization
             </TabsTrigger>
-            <TabsTrigger value="language" className="data-[state=active]:bg-amber-600 data-[state=active]:text-white">
+            <TabsTrigger value="language" className="data-[state=active]:bg-amber-600 data-[state=active]:text-white text-xs sm:text-sm">
               Language
             </TabsTrigger>
           </TabsList>
@@ -77,6 +80,28 @@ export function Certifications() {
                   </Button>
                 </div>
               )}
+            </div>
+          </TabsContent>
+
+          <TabsContent value="business" className="space-y-6">
+            {/* Mobile Carousel */}
+            <div className="md:hidden">
+              <MobileCarousel slidesToShow={1.2}>
+                {certifications
+                  .filter(cert => cert.category === "Business & Analytics")
+                  .map((cert, index) => (
+                    <CertCard key={index} cert={cert} />
+                  ))}
+              </MobileCarousel>
+            </div>
+            
+            {/* Desktop Grid */}
+            <div className="hidden md:grid md:grid-cols-3 gap-6">
+              {certifications
+                .filter(cert => cert.category === "Business & Analytics")
+                .map((cert, index) => (
+                  <CertCard key={index} cert={cert} />
+                ))}
             </div>
           </TabsContent>
 
@@ -250,22 +275,28 @@ function CertCard({ cert }: { cert: any }) {
           <div>
             <h4 className="font-semibold text-slate-900 mb-2 text-sm">Certificate Information</h4>
             <div className="space-y-2 text-sm text-slate-700">
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-4">
                 <span className="font-medium">Provider:</span>
-                <span>{cert.provider}</span>
+                <span className="text-right">{cert.provider}</span>
               </div>
-              <div className="flex justify-between">
+              {cert.certificateNo && (
+                <div className="flex justify-between gap-4">
+                  <span className="font-medium">Certificate No:</span>
+                  <span className="text-right font-mono text-xs">{cert.certificateNo}</span>
+                </div>
+              )}
+              <div className="flex justify-between gap-4">
                 <span className="font-medium">Year:</span>
-                <span>{cert.year}</span>
+                <span className="text-right">{cert.period ? `${cert.period} (${cert.year})` : cert.year}</span>
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-4">
                 <span className="font-medium">Category:</span>
                 <Badge className="bg-amber-100 text-amber-800 text-xs">{cert.category}</Badge>
               </div>
-              {cert.duration && (
-                <div className="flex justify-between">
+              {cert.duration && cert.duration !== cert.period && (
+                <div className="flex justify-between gap-4">
                   <span className="font-medium">Duration:</span>
-                  <span>{cert.duration}</span>
+                  <span className="text-right">{cert.duration}</span>
                 </div>
               )}
             </div>

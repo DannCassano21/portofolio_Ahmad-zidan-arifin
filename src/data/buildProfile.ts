@@ -71,6 +71,8 @@ export interface NormalizedProfile {
     tahun: string;
     kategori: string;
     predikat?: string;
+    nomorSertifikat?: string;
+    periode?: string;
   }>;
 }
 
@@ -156,6 +158,8 @@ export function buildProfile(): NormalizedProfile {
     tahun: cert.year,
     kategori: cert.category,
     predikat: cert.grade,
+    nomorSertifikat: cert.certificateNo,
+    periode: cert.period,
   }));
 
   return {

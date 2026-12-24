@@ -74,6 +74,8 @@ export interface WebProjectItem {
 export interface CertificationItem {
   name: string;
   provider: string;
+  certificateNo?: string;
+  period?: string;
   year: string;
   grade?: string;
   category: string;
@@ -631,6 +633,25 @@ export const WEB_PROJECTS: WebProjectItem[] = [
 ];
 
 export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    name: "Digicamp vol.1: Crack The Business Code",
+    provider: "Digistar Club (Telkom Indonesia)",
+    certificateNo: "1777/SC-BILA/DIGICLUB/VIII/2026",
+    period: "29 Juli – 14 Agustus 2026",
+    year: "2026",
+    grade: "Certificate of Participation",
+    category: "Business & Analytics",
+    color: "bg-amber-600",
+    image: "/assets/certificates/digicamp-2026.png",
+    documentation:
+      'Program bootcamp intensif "Digicamp vol.1: Crack The Business Code" (29 Juli – 14 Agustus 2026) untuk mengasah pemecahan masalah bisnis, analisis data, dan perumusan strategi berbasis kasus nyata.',
+    duration: "29 Juli – 14 Agustus 2026",
+    skills: [
+      "Business Analysis",
+      "Data-Driven Decision Making",
+      "Strategic Problem Solving",
+    ],
+  },
   {
     name: "Fundamental SQL Using FUNCTION and GROUP BY",
     provider: "DQLab",

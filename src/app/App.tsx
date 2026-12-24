@@ -23,12 +23,12 @@ export default function App() {
     <div className="min-h-screen bg-white">
       <Navbar />
       <Hero />
-      <About />
+      <About onOpenPdfModal={handleOpenPdfModal} />
       <Experience />
       <Projects />
       <WebProjects />
       <Certifications />
-      <Contact onOpenPdfModal={handleOpenPdfModal} />
+      <Contact />
       {hasOpenedPdfModal && (
         <Suspense fallback={null}>
           <ProfilePdfModal

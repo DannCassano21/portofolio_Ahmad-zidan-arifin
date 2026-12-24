@@ -1,4 +1,4 @@
-import { TrendingUp, Target, Mail, MapPin, Calendar, Database, Wrench, FolderKanban } from "lucide-react";
+import { TrendingUp, Target, Mail, MapPin, Calendar, Database, Wrench, FolderKanban, Download } from "lucide-react";
 import { Card, CardContent } from "@/app/components/ui/card";
 import { Button } from "@/app/components/ui/button";
 import { Badge } from "@/app/components/ui/badge";
@@ -11,7 +11,7 @@ const SKILL_ICONS = {
   wrench: Wrench,
 } as const;
 
-export function About() {
+export function About({ onOpenPdfModal }: { onOpenPdfModal?: () => void }) {
   const highlights = [
     {
       icon: TrendingUp,
@@ -53,10 +53,10 @@ export function About() {
           {/* Left - Photo */}
           <div className="md:col-span-2">
             <div className="md:sticky md:top-24">
-              <div className="bg-gradient-to-br from-amber-100 to-orange-100 rounded-2xl md:rounded-3xl p-1.5 md:p-2 max-w-full md:max-w-none mx-auto">
-                <div className="bg-white rounded-xl md:rounded-2xl p-2 md:p-4">
+              <div className="bg-gradient-to-br from-amber-100 to-orange-100 rounded-2xl md:rounded-3xl p-2 max-w-full md:max-w-none mx-auto">
+                <div className="bg-white rounded-xl md:rounded-2xl p-3 md:p-4">
                   {/* Square aspect ratio for full photo */}
-                  <div className="aspect-square rounded-lg md:rounded-xl overflow-hidden mb-2 md:mb-4">
+                  <div className="aspect-square rounded-xl overflow-hidden mb-3 bg-amber-100">
                     <img
                       src="https://i.imgur.com/MeWK8H5.png"
                       alt="Ahmad Zidan Arifin"
@@ -64,21 +64,21 @@ export function About() {
                     />
                   </div>
                   
-                  <div className="text-center mb-3 md:mb-4">
+                  <div className="text-center mb-3">
                     <h3 className="text-lg md:text-xl font-bold text-slate-900">Ahmad Zidan Arifin</h3>
                     <p className="text-xs md:text-sm text-amber-700 font-medium">Data Enthusiast</p>
                   </div>
 
                   {/* Personal Info - Grid di mobile, Vertical di desktop */}
-                  <div className="grid grid-cols-1 md:space-y-2 gap-1.5 md:gap-0 text-xs md:text-sm mb-3 md:mb-4">
+                  <div className="grid grid-cols-1 gap-1.5 text-xs md:text-sm mb-3">
                     {personalInfo.map((info, index) => {
                       const Icon = info.icon;
                       return (
-                        <div key={index} className="flex items-center gap-1.5 md:gap-3 p-1.5 md:p-2 rounded-lg hover:bg-slate-50 transition-colors">
-                          <Icon className="w-3.5 md:w-4 h-3.5 md:h-4 text-amber-600 flex-shrink-0" />
+                        <div key={index} className="flex items-center gap-2.5 p-2 rounded-lg bg-slate-50 hover:bg-amber-50/60 transition-colors">
+                          <Icon className="w-4 h-4 text-amber-600 flex-shrink-0" />
                           <div className="flex-1 min-w-0">
-                            <p className="text-[10px] md:text-xs text-slate-500">{info.label}</p>
-                            <p className="text-slate-700 font-medium text-[10px] md:text-sm truncate">{info.value}</p>
+                            <p className="text-[11px] text-slate-500">{info.label}</p>
+                            <p className="text-slate-700 font-medium text-xs md:text-[13px] truncate">{info.value}</p>
                           </div>
                         </div>
                       );
@@ -88,19 +88,29 @@ export function About() {
                   {/* Buttons - Compact di mobile */}
                   <div className="space-y-2">
                     <Button
-                      className="w-full bg-amber-600 hover:bg-amber-700 text-white text-xs md:text-sm py-2"
+                      className="w-full h-10 bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold rounded-lg"
                       onClick={() => window.open(SITE_IDENTITY.cvUrl, '_blank', 'noopener,noreferrer')}
                     >
                       View CV
                     </Button>
                     <Button
                       variant="outline"
-                      className="w-full border-2 border-amber-600 text-amber-700 hover:bg-amber-50 text-xs md:text-sm py-2"
+                      className="w-full h-10 border-2 border-amber-600 text-amber-700 hover:bg-amber-50 text-sm font-semibold rounded-lg"
                       onClick={() => window.open(SITE_IDENTITY.portfolioDriveUrl, '_blank', 'noopener,noreferrer')}
                     >
-                      <FolderKanban className="w-3.5 md:w-4 h-3.5 md:h-4 mr-1.5 md:mr-2" />
+                      <FolderKanban className="w-4 h-4 mr-2" />
                       View Portfolio
                     </Button>
+                    {onOpenPdfModal && (
+                      <button
+                        type="button"
+                        onClick={onOpenPdfModal}
+                        className="print:hidden w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-amber-800 hover:bg-amber-50 underline underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                      >
+                        <Download className="w-4 h-4" />
+                        <span>Simpan profil (PDF)</span>
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>

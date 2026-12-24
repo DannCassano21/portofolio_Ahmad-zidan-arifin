@@ -145,8 +145,8 @@ export default function ProfilePdfModal({ open, onClose }: ProfilePdfModalProps)
         }}
         className="profile-pdf-dialog m-auto w-[min(92vw,520px)] rounded-2xl border border-amber-200 bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-950/60"
       >
-        <div className="p-5 sm:p-6">
-          <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-4">
+        <div className="p-6">
+          <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-3.5">
             <div>
               <h2
                 id="profile-pdf-dialog-title"
@@ -162,7 +162,7 @@ export default function ProfilePdfModal({ open, onClose }: ProfilePdfModalProps)
               type="button"
               onClick={onClose}
               aria-label="Tutup dialog"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 focus-visible:ring-offset-2"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-slate-50 text-slate-500 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
             >
               <X className="h-5 w-5" />
             </button>
@@ -170,7 +170,7 @@ export default function ProfilePdfModal({ open, onClose }: ProfilePdfModalProps)
 
           {/* Preset Segmented Control */}
           <div className="mt-4">
-            <span className="mb-2 block text-xs font-semibold uppercase tracking-wide text-slate-700">
+            <span className="mb-2 block text-[11px] font-semibold uppercase tracking-wide text-slate-700">
               Preset Tata Letak
             </span>
             <div
@@ -183,7 +183,7 @@ export default function ProfilePdfModal({ open, onClose }: ProfilePdfModalProps)
                 role="radio"
                 aria-checked={preset === "ringkas"}
                 onClick={() => setPreset("ringkas")}
-                className={`min-h-[44px] rounded-lg px-3 py-2 text-left text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 focus-visible:ring-offset-2 ${
+                className={`min-h-[44px] rounded-lg px-3 py-2 text-left text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 ${
                   preset === "ringkas"
                     ? "bg-amber-600 text-white shadow-sm"
                     : "text-slate-700 hover:bg-amber-100/70"
@@ -194,11 +194,11 @@ export default function ProfilePdfModal({ open, onClose }: ProfilePdfModalProps)
                   <span
                     className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${
                       preset === "ringkas"
-                        ? "bg-white/20 text-white"
-                        : "bg-amber-200/70 text-amber-900"
+                        ? "bg-amber-700 text-white"
+                        : "bg-amber-200 text-amber-900"
                     }`}
                   >
-                    1 hal. A4
+                    1 halaman A4
                   </span>
                 </div>
               </button>
@@ -208,7 +208,7 @@ export default function ProfilePdfModal({ open, onClose }: ProfilePdfModalProps)
                 role="radio"
                 aria-checked={preset === "lengkap"}
                 onClick={() => setPreset("lengkap")}
-                className={`min-h-[44px] rounded-lg px-3 py-2 text-left text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 focus-visible:ring-offset-2 ${
+                className={`min-h-[44px] rounded-lg px-3 py-2 text-left text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 ${
                   preset === "lengkap"
                     ? "bg-amber-600 text-white shadow-sm"
                     : "text-slate-700 hover:bg-amber-100/70"
@@ -219,8 +219,8 @@ export default function ProfilePdfModal({ open, onClose }: ProfilePdfModalProps)
                   <span
                     className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${
                       preset === "lengkap"
-                        ? "bg-white/20 text-white"
-                        : "bg-amber-200/70 text-amber-900"
+                        ? "bg-amber-700 text-white"
+                        : "bg-amber-200 text-amber-900"
                     }`}
                   >
                     Semua data
@@ -232,33 +232,39 @@ export default function ProfilePdfModal({ open, onClose }: ProfilePdfModalProps)
 
           {/* Section Checkboxes */}
           <fieldset className="mt-4">
-            <legend className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-700">
+            <legend className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-slate-700">
               Bagian yang Disertakan
             </legend>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-              {sectionOptions.map((opt) => (
-                <label
-                  key={opt.key}
-                  className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800 hover:bg-amber-50/60 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-amber-600"
-                >
-                  <input
-                    type="checkbox"
-                    checked={selectedSections[opt.key]}
-                    onChange={() => toggleSection(opt.key)}
-                    className="h-4 w-4 rounded border-slate-300 text-amber-600 accent-amber-600 focus:outline-none"
-                  />
-                  <span>{opt.label}</span>
-                </label>
-              ))}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {sectionOptions.map((opt, idx) => {
+                const isLastOdd =
+                  sectionOptions.length % 2 === 1 && idx === sectionOptions.length - 1;
+                return (
+                  <label
+                    key={opt.key}
+                    className={`flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-lg border border-slate-200 px-3 py-2 text-[13px] text-slate-800 hover:bg-amber-50/60 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-amber-500 ${
+                      isLastOdd ? "sm:col-span-2" : ""
+                    }`}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={selectedSections[opt.key]}
+                      onChange={() => toggleSection(opt.key)}
+                      className="h-4 w-4 rounded border-slate-300 text-amber-600 accent-amber-600 focus:outline-none"
+                    />
+                    <span>{opt.label}</span>
+                  </label>
+                );
+              })}
             </div>
           </fieldset>
 
           {/* Footer */}
-          <div className="mt-6 flex flex-col-reverse sm:flex-row sm:justify-end gap-2 border-t border-slate-200 pt-4">
+          <div className="mt-4 flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 border-t border-slate-200 pt-3.5">
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 focus-visible:ring-offset-2"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-slate-300 bg-white px-4.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
             >
               Batal
             </button>
@@ -266,7 +272,7 @@ export default function ProfilePdfModal({ open, onClose }: ProfilePdfModalProps)
               type="button"
               disabled={!hasAnySelected}
               onClick={handlePrint}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-amber-600 px-5 py-2 text-sm font-semibold text-white hover:bg-amber-700 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 focus-visible:ring-offset-2"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-amber-600 px-5 py-2 text-sm font-semibold text-white hover:bg-amber-700 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
             >
               <Download className="h-4 w-4" />
               Unduh PDF
@@ -462,6 +468,7 @@ function PrintProfileSheet({
                 <li key={idx} className="profile-print-cert-row">
                   <span>
                     <strong>{cert.nama}</strong> — {cert.penerbit}
+                    {!isCompact && cert.nomorSertifikat ? ` (No. ${cert.nomorSertifikat})` : ""}
                   </span>
                   <span className="profile-print-item-period">{cert.tahun}</span>
                 </li>
